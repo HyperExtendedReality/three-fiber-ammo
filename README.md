@@ -1,7 +1,7 @@
 [![npm](https://img.shields.io/npm/v/r3f-mag?color=%23F69500)](https://www.npmjs.com/package/r3f-mag)
 ![npm](https://img.shields.io/npm/types/r3f-mag?label=%20)
 
-# r3f-mag
+# r3f-ammo
 
 _Fast_ Physics hooks for use with [react-three-fiber](https://github.com/pmndrs/react-three-fiber).
 
@@ -9,18 +9,18 @@ Achieved by running the [ammo.js](https://github.com/kripken/ammo.js/) physics l
 Ammo itself is a WebAssembly wrapper around the powerful [Bullet Physics](http://www.bulletphysics.org/) engine.
 Data is synced with SharedArrayBuffers having minimal impact on the main thread.
 
-**r3f-mag** is a modern fork of [use-ammojs](https://github.com/pmndrs/use-ammojs) with added features and compatibility fixes for Next.js, Turbopack, and the modern `@react-three/drei` ecosystem.
+**r3f-ammo** is a modern fork of [use-ammojs](https://github.com/pmndrs/use-ammojs) with added features and compatibility fixes for Next.js, Turbopack, and the modern `@react-three/drei` ecosystem.
 
 ## Installation
 
 ```bash
-pnpm install r3f-mag
+pnpm install r3f-ammo
 ```
 
 or
 
 ```bash
-bun add r3f-mag
+bun add r3f-ammo
 ```
 
 ## Features
@@ -35,7 +35,7 @@ bun add r3f-mag
 
 ### API Demos (Sandbox)
 
-> **Note**: Examples below are from the original use-ammojs repo but remain compatible with the r3f-mag API.
+> **Note**: Examples below are from the original use-ammojs repo but remain compatible with the r3f-ammo API.
 
 - [Hello Physics World](https://codesandbox.io/s/use-ammojs-hello-world-example-forked-x5nss7)
 - [Soft Bodies](https://codesandbox.io/s/use-ammojs-soft-bodies-example-forked-qc8l45)
@@ -45,9 +45,9 @@ bun add r3f-mag
 
 > ⚠️ **Note**: CodeSandbox examples do not support SharedArrayBuffers [due to missing cross-origin isolation](https://web.dev/coop-coep/) and use regular ArrayBuffers as a fallback. Currently the debug-drawer has no ArrayBuffer fallback implemented and will not render anything.
 
-## Why r3f-mag?
+## Why r3f-ammo?
 
-This package builds upon [use-ammojs](https://github.com/pmndrs/use-ammojs) and [use-cannon](https://github.com/pmndrs/use-cannon). While use-cannon is excellent and mature, it lacks Soft Body support and can struggle with large triangle meshes. r3f-mag brings the full power of Bullet Physics (Ammo.js) to React Three Fiber with modern tooling support.
+This package builds upon [use-ammojs](https://github.com/pmndrs/use-ammojs) and [use-cannon](https://github.com/pmndrs/use-cannon). While use-cannon is excellent and mature, it lacks Soft Body support and can struggle with large triangle meshes. r3f-ammo brings the full power of Bullet Physics (Ammo.js) to React Three Fiber with modern tooling support.
 
 ### Key Improvements over use-ammojs
 
@@ -68,7 +68,7 @@ This package builds upon [use-ammojs](https://github.com/pmndrs/use-ammojs) and 
 - [x] Add [Soft Body](https://pybullet.org/Bullet/BulletFull/classbtSoftBody.html) support
   - [x] Volumes/Cloth from Triangle Mesh
   - [x] Ropes
-  - [x] **Support textures on Soft Bodies** ✨ (New in r3f-mag)
+  - [x] **Support textures on Soft Bodies** ✨ (New in r3f-ammo)
   - [ ] Deformables
 - [x] Add Constraints between Rigid Bodies
 - [x] Add Constraints to Soft Bodies (ability to pin nodes in place or to Rigid Bodies)
@@ -103,7 +103,7 @@ This package builds upon [use-ammojs](https://github.com/pmndrs/use-ammojs) and 
 ### 1. Wrap your scene in a Physics Provider
 
 ```jsx
-import { Physics, PhysicsStats } from "r3f-mag";
+import { Physics, PhysicsStats } from "r3f-ammo";
 
 <Physics drawDebug>
   <Scene />
@@ -118,7 +118,7 @@ Automatically parse Shape parameters from the three Mesh (courtesy of [three-to-
 
 ```jsx
 import { Box } from "@react-three/drei";
-import { useRigidBody, ShapeType } from "r3f-mag";
+import { useRigidBody, ShapeType } from "r3f-ammo";
 import { Mesh } from "three";
 
 function MyBox() {
@@ -143,7 +143,7 @@ function MyBox() {
 Or define Collision Shapes manually:
 
 ```jsx
-import { BodyType, ShapeType, ShapeFit } from "r3f-mag";
+import { BodyType, ShapeType, ShapeFit } from "r3f-ammo";
 import { Vector3 } from "three";
 
 const [playerCapsuleRef] = useRigidBody(() => ({
@@ -172,7 +172,7 @@ useRigidBody(
 ### 2b. Make objects squishy (Soft Bodies)
 
 ```jsx
-import { useSoftBody, SoftBodyType } from "r3f-mag";
+import { useSoftBody, SoftBodyType } from "r3f-ammo";
 import { Sphere } from "@react-three/drei";
 
 function SoftSphere() {
@@ -197,7 +197,7 @@ function SoftSphere() {
 ### 3. Raycasts
 
 ```jsx
-import { useAmmo } from "r3f-mag";
+import { useAmmo } from "r3f-ammo";
 import { Vector3 } from "three";
 
 function RaycastExample() {
@@ -389,9 +389,9 @@ r3f-mag will automatically fallback to using `ArrayBuffers` with `postMessage()`
 
 ### Using npm link
 
-1. Run `npm link` in r3f-mag root directory
-2. Run `npm link r3f-mag` in your project's directory
-3. In r3f-mag, run `npm run build` or `npm run dev` to watch for changes
+1. Run `npm link` in r3f-ammo root directory
+2. Run `npm link r3f-ammo` in your project's directory
+3. In r3f-ammo, run `npm run build` or `npm run dev` to watch for changes
 4. Build and run your project as usual
 
 ### Resolving Peer Dependency Issues (Next.js)
@@ -422,9 +422,9 @@ module.exports = {
 
 ## Migration from use-ammojs
 
-r3f-mag maintains API compatibility with use-ammojs. To migrate:
+r3f-ammo maintains API compatibility with use-ammojs. To migrate:
 
-1. Replace `use-ammojs` with `r3f-mag` in your package.json
+1. Replace `use-ammojs` with `r3f-ammo` in your package.json
 2. Update imports:
 
    ```jsx
@@ -432,7 +432,7 @@ r3f-mag maintains API compatibility with use-ammojs. To migrate:
    import { Physics, useRigidBody } from "use-ammojs";
 
    // After
-   import { Physics, useRigidBody } from "r3f-mag";
+   import { Physics, useRigidBody } from "r3f-ammo";
    ```
 
 3. Update `<PhysicsStats />` if used - it now integrates with Leva and StatsGl
