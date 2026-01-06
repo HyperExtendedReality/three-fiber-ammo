@@ -1,5 +1,5 @@
-[![npm](https://img.shields.io/npm/v/r3f-mag?color=%23F69500)](https://www.npmjs.com/package/r3f-mag)
-![npm](https://img.shields.io/npm/types/r3f-mag?label=%20)
+[![npm](https://img.shields.io/npm/v/r3f-ammo?color=%23F69500)](https://www.npmjs.com/package/r3f-ammo)
+![npm](https://img.shields.io/npm/types/r3f-ammo?label=%20)
 
 # r3f-ammo
 
@@ -380,7 +380,7 @@ module.exports = {
 
 ### Fallback Behavior
 
-r3f-mag will automatically fallback to using `ArrayBuffers` with `postMessage()` transfers if `SharedArrayBuffers` are not available. While not as performant as SharedArrayBuffers, this fallback still avoids full data copies on each transfer.
+r3f-ammo will automatically fallback to using `ArrayBuffers` with `postMessage()` transfers if `SharedArrayBuffers` are not available. While not as performant as SharedArrayBuffers, this fallback still avoids full data copies on each transfer.
 
 ## Developing Locally
 
